@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+    Ethan Wallwork's "From Scratch" Page
+    Built entirely by hand with plain HTML/CSS -- no Bootstrap used on this page.
+    Topic: Music & Guitar
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethan's Music &amp; Guitar Page</title>
+    <!-- Custom stylesheet built from scratch for this page -->
+    <link rel="stylesheet" href="scratch/css/scratch-style.css">
+</head>
+<body>
+
+    <!-- Div #1: page header, includes custom background image -->
+    <div id="page-header">
+        <h1>Music &amp; Guitar</h1>
+        <p>A page about my favorite hobby: playing guitar and exploring music.</p>
+    </div>
+
+    <!-- Div #2: main content wrapper -->
+    <div id="main-content">
+
+        <!-- On-page anchor target list at the top -->
+        <p>
+            Jump to a section:
+            <a href="#gear">Gear</a> &bull;
+            <a href="#genres">Genres I Love</a> &bull;
+            <a href="#video">Favorite Video</a> &bull;
+            <a href="#viz">A Music Data Viz</a>
+        </p>
+
+        <!-- Div #3: content section, used repeatedly for layout -->
+        <div class="content-section">
+            <h2>Why I Love Guitar</h2>
+            <p>
+                I've been playing guitar for years, and it's become one of my
+                favorite ways to unwind between classes and work. There's something
+                about picking up a guitar and working through a new song that just
+                resets my brain. Here's a photo of me playing with my band &mdash;
+                moments like this are exactly why I keep coming back to guitar.
+            </p>
+            <!-- Image not from the Bootstrap theme -->
+            <img src="scratch/images/guitar.jpg" alt="Ethan playing electric guitar on stage with his band" width="500">
+        </div>
+
+        <div class="content-section" id="gear">
+            <h2>My Gear</h2>
+            <p>Here's a rundown of the gear I use most, organized by category:</p>
+
+            <!-- Nested list: unordered list embedded inside an ordered list -->
+            <ol>
+                <li>
+                    Acoustic
+                    <ul class="gear-list">
+                        <li>Steel-string dreadnought</li>
+                        <li>Extra light strings for easier bending</li>
+                        <li>Clip-on tuner</li>
+                    </ul>
+                </li>
+                <li>
+                    Electric
+                    <ul class="gear-list">
+                        <li>Solid-body electric guitar</li>
+                        <li>Small practice amp</li>
+                        <li>A handful of pedals for reverb and overdrive</li>
+                    </ul>
+                </li>
+                <li>
+                    Accessories
+                    <ul class="gear-list">
+                        <li>Capo</li>
+                        <li>Picks of various thicknesses</li>
+                        <li>Guitar strap</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="content-section" id="genres">
+            <h2>Genres I Love</h2>
+            <p>My taste in music (and what I like to play) spans a few genres:</p>
+            <ul>
+                <li>Classic rock</li>
+                <li>Acoustic / singer-songwriter</li>
+                <li>Blues</li>
+                <li>Worship &amp; hymns</li>
+            </ul>
+        </div>
+
+        <div class="content-section" id="video">
+            <h2>Favorite Video</h2>
+            <p>One of my favorite live performances is John Mayer playing "Gravity" at the Nokia Theatre in Los Angeles, from his "Where the Light Is" concert:</p>
+            <!-- Embedded YouTube video: "John Mayer - Gravity (Live at Nokia Theatre)" -->
+            <div class="video-wrapper">
+                <iframe
+                    src="https://www.youtube.com/embed/0ur0YWyamDI"
+                    title="John Mayer - Gravity (Live at Nokia Theatre) - YouTube video player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="content-section" id="viz">
+            <h2>A Music Data Viz</h2>
+            <p>
+                I also enjoy data and analytics (it's part of why I'm studying
+                Accounting and taking this course!). Here's a live, interactive
+                Tableau visualization for you to explore:
+            </p>
+            <!-- Live, interactive embedded Tableau visualization -->
+            <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+            <div class="viz-wrapper">
+                <tableau-viz id="tableauViz"
+                    src="https://public.tableau.com/views/Superstore_embedded_800x800/Overview"
+                    toolbar="bottom" hide-tabs>
+                </tableau-viz>
+            </div>
+        </div>
+
+        <p style="text-align:center;">
+            <a href="#page-header" id="back-to-top">Back to Top</a>
+        </p>
+
+        <p style="text-align:center;">
+            Want to see something fun I built with AI? Check out my
+            <a href="app/index.html">Guitar Riff Randomizer web app</a>.
+        </p>
+
+    </div>
+
+    <!-- Div (footer) -->
+    <div id="page-footer">
+        <p>
+            <!-- This scratch page intentionally does not link back to the professional site,
+                 per the assignment instructions. -->
+            &copy; 2026 Ethan Wallwork &mdash; Music &amp; Guitar Page
+        </p>
+    </div>
+
+</body>
+</html>

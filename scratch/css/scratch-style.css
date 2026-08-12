@@ -1,0 +1,138 @@
+/* ============================================
+   Custom Stylesheet 2 - Scratch Page
+   Written entirely from scratch (no Bootstrap)
+   ============================================ */
+
+/* Style Definition 1: page defaults, font-family, font color */
+body {
+    font-family: 'Trebuchet MS', 'Verdana', sans-serif;
+    color: #e7ebef;
+    background-color: #1b2430;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Style Definition 2: header div */
+#page-header {
+    background-color: #232f3f;
+    background-image: url("images/guitar.jpg");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 260px;
+    padding: 60px 40px;
+    border-bottom: 6px solid #4a7c9e;
+}
+
+#page-header h1 {
+    font-size: 3em;
+    color: #cfe0ec;
+    margin: 0 0 10px 0;
+    font-family: 'Georgia', serif;
+}
+
+#page-header p {
+    max-width: 600px;
+    font-size: 1.2em;
+    color: #b7c4d1;
+}
+
+/* Style Definition 3: main content div, used for layout/positioning */
+#main-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Style Definition 4: section styling and spacing */
+.content-section {
+    margin-bottom: 50px;
+    padding: 25px;
+    background-color: #232f3f;
+    border-left: 5px solid #4a7c9e;
+    border-radius: 6px;
+}
+
+.content-section h2 {
+    color: #cfe0ec;
+    border-bottom: 2px solid #3c5164;
+    padding-bottom: 8px;
+}
+
+/* Additional declarations */
+a {
+    color: #6fa8c9;
+}
+
+a:hover {
+    color: #9cc9e3;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #4a7c9e;
+}
+
+.gear-list li {
+    margin-bottom: 6px;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: 3px solid #3c5164;
+    border-radius: 6px;
+}
+
+/* Tableau viz wrapper: sized to fit within the viewport height so the
+   whole diagram is visible without scrolling */
+.viz-wrapper {
+    width: 100%;
+    height: min(600px, 65vh);
+    margin: 20px auto 0 auto;
+    border: 3px solid #3c5164;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.viz-wrapper tableau-viz {
+    width: 100%;
+    height: 100%;
+}
+
+/* Footer div - third layout div */
+#page-footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #161e29;
+    font-size: 0.9em;
+    color: #8fa0b0;
+}
+
+#page-footer a {
+    color: #cfe0ec;
+    font-weight: bold;
+}
+
+#back-to-top {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 18px;
+    background-color: #4a7c9e;
+    color: #0f1520;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#back-to-top:hover {
+    background-color: #6fa8c9;
+    text-decoration: none;
+}

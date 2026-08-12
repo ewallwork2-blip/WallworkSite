@@ -1,0 +1,130 @@
+/* ============================================
+   Custom Stylesheet 1 - Professional Site
+   Overrides and extends Bootstrap defaults
+   ============================================ */
+
+:root {
+  --accent: #2c5f2d;      /* deep forest green */
+  --accent-dark: #1f4520;
+  --cream: #f8f6f1;
+  --ink: #22282c;
+}
+
+body {
+  font-family: 'Merriweather', 'Georgia', serif;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-weight: 600;
+}
+
+/* Navbar */
+.navbar-custom {
+  background-color: var(--ink);
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+  color: #f4f1ea;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+  color: #ffffff;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Hero section */
+.hero {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #ffffff;
+  padding: 6rem 1rem 5rem 1rem;
+}
+
+.hero-photo {
+  border: 6px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+/* Section spacing */
+.section {
+  padding: 4rem 0;
+}
+
+.section-title {
+  border-bottom: 3px solid var(--accent);
+  display: inline-block;
+  padding-bottom: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+/* Cards */
+.custom-card {
+  border: none;
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.custom-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+}
+
+.custom-card .card-icon {
+  color: var(--accent);
+  font-size: 2rem;
+}
+
+/* Resume specific */
+.resume-entry {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.resume-entry .entry-date {
+  color: #6c757d;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.skill-badge {
+  background-color: var(--accent);
+  color: #fff;
+  border-radius: 20px;
+  padding: 0.4rem 0.9rem;
+  margin: 0.25rem;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--ink);
+  color: #cfcfcf;
+  padding: 2rem 0;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
+
+/* Buttons */
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
+}

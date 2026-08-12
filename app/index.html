@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guitar Riff Randomizer</title>
+<style>
+    :root {
+        --bg1: #1a1109;
+        --bg2: #2c1c12;
+        --accent: #e8a94f;
+        --accent2: #c98a4b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Trebuchet MS', Verdana, sans-serif;
+        background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+        color: #f4ecd8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .app-card {
+        background-color: rgba(0,0,0,0.25);
+        border: 2px solid var(--accent2);
+        border-radius: 14px;
+        padding: 40px;
+        max-width: 560px;
+        width: 100%;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 0;
+        color: var(--accent);
+        font-size: 1.9em;
+    }
+
+    p.subtitle {
+        margin-top: -8px;
+        color: #cbb896;
+        font-size: 0.95em;
+    }
+
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0 10px 0;
+    }
+
+    select, button {
+        font-family: inherit;
+        font-size: 1em;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--accent2);
+        background-color: #22160f;
+        color: #f4ecd8;
+        cursor: pointer;
+    }
+
+    button.primary {
+        background-color: var(--accent2);
+        color: #22160f;
+        font-weight: bold;
+        border: none;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button.primary:hover {
+        background-color: var(--accent);
+        transform: translateY(-2px);
+    }
+
+    .result-box {
+        margin-top: 25px;
+        padding: 25px;
+        background-color: #1a1109;
+        border-radius: 10px;
+        border: 1px dashed var(--accent2);
+        min-height: 110px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .riff-key {
+        font-size: 1.6em;
+        font-weight: bold;
+        color: var(--accent);
+        letter-spacing: 1px;
+    }
+
+    .riff-progression {
+        font-size: 1.15em;
+        color: #f4ecd8;
+    }
+
+    .riff-tempo {
+        font-size: 0.95em;
+        color: #cbb896;
+        font-style: italic;
+    }
+
+    .history {
+        margin-top: 20px;
+        text-align: left;
+        font-size: 0.85em;
+        color: #a9987c;
+        max-height: 100px;
+        overflow-y: auto;
+        border-top: 1px solid #3b2418;
+        padding-top: 10px;
+    }
+
+    .history strong { color: #cbb896; }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 25px;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9em;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="app-card">
+    <h1>🎸 Guitar Riff Randomizer</h1>
+    <p class="subtitle">Stuck on what to practice? Pick a vibe and generate a random riff idea.</p>
+
+    <div class="controls">
+        <select id="moodSelect">
+            <option value="any">Any mood</option>
+            <option value="chill">Chill / Acoustic</option>
+            <option value="rock">Classic Rock</option>
+            <option value="blues">Bluesy</option>
+            <option value="worship">Worship</option>
+        </select>
+        <button class="primary" id="generateBtn">Generate Riff Idea</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+        <span class="riff-tempo">Click "Generate Riff Idea" to get started</span>
+    </div>
+
+    <div class="history" id="history">
+        <strong>History:</strong>
+        <div id="historyList">None yet.</div>
+    </div>
+
+    <a class="back-link" href="../scratch.html">&larr; Back to Music Page</a>
+</div>
+
+<script>
+    // Riff idea data, grouped by mood.
+    const riffData = {
+        chill:   { keys: ["C Major", "G Major", "D Major", "A Minor"], progressions: ["I - V - vi - IV", "vi - IV - I - V", "I - IV - I - V"], tempos: ["Slow, fingerpicked, 70 BPM", "Relaxed strum, 80 BPM", "Soft travis picking, 75 BPM"] },
+        rock:    { keys: ["E Major", "A Major", "D Major", "G Major"], progressions: ["I - IV - V", "I - bVII - IV", "vi - IV - I - V"], tempos: ["Driving power chords, 120 BPM", "Palm-muted riff, 130 BPM", "Anthemic strum, 110 BPM"] },
+        blues:   { keys: ["E Minor", "A Minor", "B Minor", "G Minor"], progressions: ["12-bar blues (I - IV - V)", "i - iv - v", "I7 - IV7 - V7"], tempos: ["Shuffle feel, 90 BPM", "Slow blues, 60 BPM", "Uptempo shuffle, 100 BPM"] },
+        worship: { keys: ["G Major", "D Major", "C Major", "A Major"], progressions: ["I - V - vi - IV", "vi - V - IV - I", "I - IV - vi - V"], tempos: ["Gentle strum, 72 BPM", "Building dynamics, 85 BPM", "Simple open chords, 68 BPM"] }
+    };
+
+    const historyLog = [];
+
+    function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", function () {
+        const moodChoice = document.getElementById("moodSelect").value;
+        const moods = moodChoice === "any" ? Object.keys(riffData) : [moodChoice];
+        const chosenMood = pick(moods);
+        const data = riffData[chosenMood];
+
+        const key = pick(data.keys);
+        const progression = pick(data.progressions);
+        const tempo = pick(data.tempos);
+
+        const resultBox = document.getElementById("resultBox");
+        resultBox.innerHTML =
+            '<span class="riff-key">' + key + '</span>' +
+            '<span class="riff-progression">' + progression + '</span>' +
+            '<span class="riff-tempo">' + tempo + '</span>';
+
+        historyLog.unshift(key + " — " + progression);
+        if (historyLog.length > 5) historyLog.pop();
+
+        document.getElementById("historyList").innerHTML = historyLog
+            .map(function (item) { return "&bull; " + item; })
+            .join("<br>");
+    });
+</script>
+
+</body>
+</html>
